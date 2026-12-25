@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ECEEF4;--panel:#FFFFFF;--ink:#1A1D2B;--muted:#5D6278;--line:#D5D9E4;--paper:#F7F7F5;--accent:#E2483D;
+:root{--bg:#ECEEF4;--panel:#FFFFFF;--ink:#1A1D2B;--muted:#5D6278;--line:#D5D9E4;--paper:#F5F3EE;--accent:#E2483D;
   --shadow:0 1px 2px rgba(20,24,40,.08),0 6px 18px rgba(20,24,40,.08)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13151F;--panel:#1D2030;--ink:#EEF0F7;--muted:#A3A8BE;--line:#2E3247;--accent:#FF6B5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
 :root[data-theme="dark"]{--bg:#13151F;--panel:#1D2030;--ink:#EEF0F7;--muted:#A3A8BE;--line:#2E3247;--accent:#FF6B5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
@@ -51,7 +51,7 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 </head>
 <body>
 <div class="wrap">
-  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html" aria-current="page">Ink Drawings</a></nav>
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html" aria-current="page">Ink Drawings</a><a href="color.html">Color</a></nav>
   <header>
     <div class="eyebrow">Drawn by Julian · black marker on paper</div>
     <h1>Julian's <span>Ink</span> Drawings</h1>
@@ -75,7 +75,7 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 <script>
 const DRAWINGS=[
  {src:'ink/ink-01.jpg',title:'Xynnz',w:2400,h:1881},
- {src:'drawings/drawing-03.jpg',title:'Zockex N',w:1408,h:1117},
+ {src:'drawings/drawing-03.jpg',title:'Zockex N',w:1398,h:1106},
  {src:'drawings/drawing-18.jpg',title:'Zockex N - Fragment',w:1406,h:1800}
 ];
 const $=id=>document.getElementById(id),wall=$('wall'),dlg=$('viewer');let cur=0;

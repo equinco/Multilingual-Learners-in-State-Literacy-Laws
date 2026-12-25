@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ECEEF4;--panel:#FFFFFF;--ink:#1A1D2B;--muted:#5D6278;--line:#D5D9E4;--paper:#F7F7F5;--accent:#E2483D;
+:root{--bg:#ECEEF4;--panel:#FFFFFF;--ink:#1A1D2B;--muted:#5D6278;--line:#D5D9E4;--paper:#F5F3EE;--accent:#E2483D;
   --shadow:0 1px 2px rgba(20,24,40,.08),0 6px 18px rgba(20,24,40,.08)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13151F;--panel:#1D2030;--ink:#EEF0F7;--muted:#A3A8BE;--line:#2E3247;--accent:#FF6B5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
 :root[data-theme="dark"]{--bg:#13151F;--panel:#1D2030;--ink:#EEF0F7;--muted:#A3A8BE;--line:#2E3247;--accent:#FF6B5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
@@ -57,9 +57,9 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 </head>
 <body>
 <div class="wrap">
-  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html" aria-current="page">Drawings</a><a href="ink.html">Ink Drawings</a></nav>
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html" aria-current="page">Drawings</a><a href="ink.html">Ink Drawings</a><a href="color.html">Color</a></nav>
   <header>
-    <div class="eyebrow">Drawn by Julian · pencil, ink, crayon &amp; marker</div>
+    <div class="eyebrow">Drawn by Julian · pencil &amp; pen</div>
     <h1>Julian's <span>Drawings</span></h1>
     <p class="lede">Creatures, cities, territories and towers from Julian's sketchbook. Tap any drawing to see it full size.</p>
   </header>
@@ -81,17 +81,14 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 
 <script>
 const DRAWINGS=[
- {src:'drawings/drawing-01.jpg',title:'Zewarth',w:1122,h:1402,group:'Creatures'},
+ {src:'drawings/drawing-01.jpg',title:'Zewarth',w:1089,h:1370,group:'Creatures'},
  {src:'drawings/drawing-06.jpg',title:'Crystal Giant Moss Shark',w:1448,h:1086,group:'Creatures'},
- {src:'drawings/drawing-07.jpg',title:'Galactic Star Lion',w:1448,h:1086,group:'Creatures'},
- {src:'drawings/drawing-13.jpg',title:'Monochrome Winged Totem Sketch',w:1122,h:1402,group:'Creatures'},
- {src:'drawings/drawing-02.jpg',title:'Territory #3',w:1800,h:1615,group:'Cities & Territories'},
- {src:'drawings/drawing-15.jpg',title:'Territory #4',w:1302,h:1208,group:'Cities & Territories'},
- {src:'drawings/drawing-05.jpg',title:'Bulzixi city',w:1656,h:1800,group:'Cities & Territories'},
+ {src:'drawings/drawing-07.jpg',title:'Galactic Star Lion',w:1408,h:1043,group:'Creatures'},
+ {src:'drawings/drawing-13.jpg',title:'Monochrome Winged Totem Sketch',w:1086,h:1367,group:'Creatures'},
+ {src:'drawings/drawing-15.jpg',title:'Territory #4',w:1279,h:1181,group:'Cities & Territories'},
  {src:'drawings/drawing-16.jpg',title:'Angus City',w:1733,h:1800,group:'Cities & Territories'},
  {src:'drawings/drawing-04.jpg',title:'Death Tower',w:575,h:1230,group:'Cities & Territories'},
- {src:'drawings/drawing-14.jpg',title:'Crystal Beach',w:1427,h:1102,group:'Cities & Territories'},
- {src:'drawings/drawing-08.jpg',title:'Color',w:1103,h:631,group:'Word Art'}
+ {src:'drawings/drawing-14.jpg',title:'Crystal Beach',w:1427,h:1102,group:'Cities & Territories'}
 ];
 const $=id=>document.getElementById(id),wall=$('wall'),dlg=$('viewer');let cur=0;
 const KEY='julian-drawing-titles',saved=JSON.parse(localStorage.getItem(KEY)||'{}'),orig=DRAWINGS.map(d=>d.title);
