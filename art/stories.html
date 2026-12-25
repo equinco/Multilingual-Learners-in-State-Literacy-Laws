@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Julian's Stories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEEF4;--panel:#FFFFFF;--ink:#1A1D2B;--muted:#5D6278;--line:#D5D9E4;--paper:#F5F3EE;--accent:#E2483D;
+  --shadow:0 1px 2px rgba(20,24,40,.08),0 6px 18px rgba(20,24,40,.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13151F;--panel:#1D2030;--ink:#EEF0F7;--muted:#A3A8BE;--line:#2E3247;--accent:#FF6B5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#13151F;--panel:#1D2030;--ink:#EEF0F7;--muted:#A3A8BE;--line:#2E3247;--accent:#FF6B5E;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;padding-inline:20px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:22px 60px}
+.sitenav{display:flex;gap:6px;margin-bottom:26px;font:500 13px 'JetBrains Mono',monospace}
+.sitenav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+.sitenav a[aria-current="page"]{color:var(--ink);border-color:var(--ink)}
+.sitenav a:hover{color:var(--ink)}
+header{display:grid;gap:10px;margin-bottom:28px}
+.eyebrow{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1;margin:0;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{max-width:62ch;margin:0;color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.theme{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
+
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:48px}
+.toc section{background:var(--panel);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px}
+.toc h2{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid}
+.toc li a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.toc li:first-child a{border-top:0}
+.toc li a:hover .t{color:var(--accent)}
+.toc .t{font-weight:700}
+.toc .w{font:500 12px 'JetBrains Mono',monospace;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.group{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:clamp(22px,3vw,30px);margin:56px 0 18px;text-wrap:balance}
+.group small{display:block;font:400 16px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--muted);margin-top:6px}
+.story{background:var(--paper);color:#1A1D2B;border-radius:12px;box-shadow:var(--shadow);max-width:760px;padding:34px clamp(20px,5vw,56px) 26px;margin:0 0 26px;scroll-margin-top:16px}
+.story header{margin-bottom:18px}
+.story h2{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:clamp(22px,3.4vw,32px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.story .by{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#6A6555}
+.story p{max-width:64ch;margin:0 0 1em;font-size:18px;line-height:1.65}
+.story h3{font:700 14px 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#C23A30;margin:1.6em 0 .5em}
+.story hr{border:0;border-top:2px dashed #CFC9BA;margin:1.4em 0}
+.story .fin{font-family:'Bungee',system-ui,sans-serif;font-size:15px;color:#C23A30;margin-top:1.4em}
+.story .top{display:inline-block;margin-top:6px;font:500 12px 'JetBrains Mono',monospace;color:#6A6555;text-decoration:none}
+.story .top:hover{color:#C23A30}
+.note{max-width:62ch;color:var(--muted);font-size:15px;margin:-8px 0 0}
+@media (max-width:760px){.toc{grid-template-columns:1fr}.story p{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html">Ink Drawings</a><a href="color.html">Color</a><a href="comic.html">Live Not Die</a><a href="stories.html" aria-current="page">Stories</a></nav>
+  <header>
+    <div class="eyebrow">Written by Julian · typed up at home</div>
+    <h1>Julian's <span>Stories</span></h1>
+    <p class="lede">Adventures in Minecraft worlds, deep dark caves and magic castles. There are crafting days, potion days, trials, math puzzles and very big numbers, and most of them end in bed with a bedtime book.</p>
+    <p class="note">Printed as he wrote them, spelling and all.</p>
+  </header>
+  <nav class="toc" id="contents" aria-label="Stories">
+    <section><h2>By Julian</h2><ol><li><a href="#the-second-day-in-minecraft"><span class="t">The Second Day in Minecraft</span><span class="w">344 words</span></a></li><li><a href="#the-deep-deep-battle"><span class="t">The Deep Deep Battle</span><span class="w">269 words</span></a></li><li><a href="#minecraft-and-the-zombie-s-battle"><span class="t">Minecraft and the Zombie’s Battle</span><span class="w">169 words</span></a></li><li><a href="#the-adventure-in-the-magic-world"><span class="t">The Adventure in the Magic World</span><span class="w">599 words</span></a></li><li><a href="#the-castle-in-minecraft-world"><span class="t">The Castle in Minecraft World</span><span class="w">244 words</span></a></li><li><a href="#the-deep-dark-battle"><span class="t">The Deep Dark Battle</span><span class="w">317 words</span></a></li><li><a href="#the-magic-diamond"><span class="t">The Magic Diamond</span><span class="w">376 words</span></a></li><li><a href="#the-boat-adventure"><span class="t">The Boat Adventure</span><span class="w">107 words</span></a></li></ol></section>
+    <section><h2>Julian with Papa and Mama</h2><ol><li><a href="#the-adventures-of-jay-his-friend-and-diamond"><span class="t">The Adventures of Jay, His Friend and Diamond</span><span class="w">265 words</span></a></li><li><a href="#the-black-castle"><span class="t">The Black Castle</span><span class="w">192 words</span></a></li><li><a href="#the-bottomless-cave"><span class="t">The Bottomless Cave</span><span class="w">191 words</span></a></li><li><a href="#jay-and-i-in-the-lost-jungle-kingdom"><span class="t">Jay and I in the Lost Jungle Kingdom</span><span class="w">268 words</span></a></li><li><a href="#the-minecraft-vacation"><span class="t">The Minecraft Vacation</span><span class="w">208 words</span></a></li><li><a href="#the-secret-treasure"><span class="t">The Secret Treasure</span><span class="w">312 words</span></a></li><li><a href="#the-treasure-of-the-ender-dragon"><span class="t">The Treasure of the Ender Dragon</span><span class="w">285 words</span></a></li></ol></section>
+  </nav>
+  <main>
+    <h2 class="group">By Julian</h2>
+    <article class="story" id="the-second-day-in-minecraft"><header><h2>The Second Day in Minecraft</h2><div class="by">by Julian · 344 words</div></header><p>You built a new house with a special sea kind of rock. It’s blue and it seems like it has a crack in it but it doesn’t. It’s a shape inside it, and it’s super strong. Can you craft wood and the rock that you found? Yes! You can make 10 blocks of sea rock bark. And you use them to build your house. And then what you did is you put a bed and you went into an adventure.</p>
+<p>I found a village. The villagers traded me an armor for a chicken. And it was eating time and they invited me to eat with them. I ordered a hamburger and then eating time was over. It was almost night time.</p>
+<p>I built a new house because I couldn’t find my old one. I built a strong wood house. I still had a little bit of wood to build a door and I put it in my house. And I put a bed and I read a night time book. And then I slept.</p>
+<p>I was finishing building my house when it was morning time. And then I finished! It was crafting day in the village and they gave me a ticket because I was building more houses in the village. This is how crafting day works: somebody crafts something and gives it to somebody else. I made 999,000,000 armors and I gave one to each of the villagers. And they were so thankful. They gave me pickaxes, swords, and everything they crafted. And then crafting day was over.</p>
+<p>I was sleeping in my bed. It was morning time, and it was make your own potion day. And this is how it works: you make a potion, you take it to your own house, and you use it when you have a problem. I made a poison potion, and I added a red potion, and then it was finished. And potion day was over.</p>
+<p>It was eating time and I ordered chicken nuggets and potato chips and I slept in my house.</p>
+<p class="fin">The End</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-deep-deep-battle"><header><h2>The Deep Deep Battle</h2><div class="by">by Julian · 269 words</div></header><p>There was a person. The person is me. I got a little bit of glow stone. And I got a stick and I put the stick in front of me and I put the glow stone on top of the stick. I noticed that I was close to a hole and I went inside it and found a castle inside the hole. I opened the door of the castle and I noticed that there was blue poison. I was in a deep deep castle. I remembered that I could make a glow stone torch. And I put the stick in front of me and I put a glow stone on top of it and made a glow stone torch.</p>
+<p>I could see more and better with the glow stone torch. And I could not see so much because it was so so dark but I could see a little bit. And noticed a monster. I thought that it was a skeleton but it was not. I thought that it was a golem but it was not. It was a deep deep monster and attacked me. I only had 9 more lives left. And I ate an apple. And then I had 10 lives again.</p>
+<p>I got a Netherite sword and I attacked the monster in the middle and the monster fell in the blue poison. And I walked through the victory door. And I appeared in my house. And the presents that they gave me from a magical chest was a guardian eye. And I just went to my bed and read a bedtime book and slept.</p>
+<p class="fin">The End</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="minecraft-and-the-zombie-s-battle"><header><h2>Minecraft and the Zombie’s Battle</h2><div class="by">by Julian · 169 words</div></header><h3>Chapter 1: The Zombies</h3>
+<p>The zombies were attacking ¨Birthday Party.¨ Birthday Party had an iron sword. He beat the zombies. More zombies came. A mutant zombie came out of nowhere and escaped the house. Then he dug, he found a zombie spawner. Then he created four iron blocks and got a pumpkin head and made an iron golem. Then he made snow golems. They beat the zombies.</p>
+<h3>Chapter 2: The Creepers</h3>
+<p>Birthday Party ran oh no! there are 150 creepers!! 7 mutant creepers! It’s impossible to beat that many creepers. So, he used the biome buster TNT to beat the creepers. Then he got a mini knife enchanted then he killed the mutant creepers.</p>
+<h3>Chapter 3: The Spiders</h3>
+<p>19 mutant spiders attacked Birthday Party’s house and he had a crazy idea: he used the water TNT to make a hole in the house and then he flew with the water. The he jumped off the house. Then he used the X knife to beat the mutant spiders. The end.</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-adventure-in-the-magic-world"><header><h2>The Adventure in the Magic World</h2><div class="by">by Julian · 599 words</div></header><p>One day I thought that I should go for an adventure to the magic world. But we had to pass lots of worlds to get to it. I kept walking and walking and walking and finally I found a black hole and I went inside it and I appeared in the magic world.</p>
+<p class="fin">The End</p>
+<p>What the heck? This is not the end!! The magic goal was actually the portal for the magic world.</p>
+<p>And I found the wizard and he told me that I had to do math to get to the boss.</p>
+<p>But what kind of math is it? It’s every kind of math! Ok enter to the magic world.</p>
+<h3>Part 2. The Adventure in the Magic World.</h3>
+<p>I found fire snakes and they were trying to get me and I had to get candies that had the shape rectangle to get them. So I found a rectangle and I ate it and threw it to the bad guy. I did it again with another rectangle candy and then I kept on walking and I found a magnet the magnet attracted numbers. He attracted two 4 blocks. And I put them together and I made an 8 block because 4+4=8. And I finally got to the door and got to level 2.</p>
+<h3>Part 3. The Adventure in the Blue Fire Monsters.</h3>
+<p>When I finally got to the door, it was a little blue fire monster and one of them got close to them and it shoot a blue fire explosion. And I only had 9 lives. So I had to get the shape that had three corners. I had to get a blue triangle, rainbow triangle and a black triangle. And I shoot both to and he was death so I could get through and then I had an extra one that I could shoot to another blue fire monster. Now the blue fire monster had half of a live and I found another invisible triangle that was hiden in a house and I shoot it to the monster he was dead and the.</p>
+<p>When I destroyed the BFM the ground cracked and I had to take a leap and I used my electro skate board and I leaped. And I found another triangle and I shoot it to the boss that I had found. And I found 18 triangles and I shoot them all at the same time to the boss and then a door appeared and I went inside to the third level.</p>
+<h3>Part 4. The electro rainbows.</h3>
+<p>I found an electro rainbow it actually was a portal and I went inside it. And I found the mega bad guy boss. And the boss said ‘who are you?!!” “I want to destroy you now!” “If you don’t tell me now, I will destroy you!” I said to him “I want to kick your face!” and I kicked the bad guy face and then the bad guy shoot me trident musical notes and circle bombs and I finally found a rocket blaster and I shoot him to the heart. And the heart was activated. And a gigantic monster activated with the heart and I went in my electro skate board.</p>
+<h3>Part 5. The monster fight.</h3>
+<p>The infinity monster shoot me a million gold towers but he didn’t get me and I got my magic wand and I shoot him blue asteroids, 1,000,000,000. And I destroyed the gigantic monster.</p>
+<h3>Part 6. The Escape.</h3>
+<p>I saw a door, and I went in it and I appeared in my own world and I slept in my bed.</p>
+<p class="fin">The End</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-castle-in-minecraft-world"><header><h2>The Castle in Minecraft World</h2><div class="by">by Julian · 244 words</div></header><p>I found a door. I opened the door. And it was a castle. There was 1,000 knights. I got my trident and I threw the tridents at the knights. But they grabbed their shields. The knights didn’t know they were enchanted tridents. And they broke their shields and their armors and they were dead. And I kept on walking, and walking, and walking.</p>
+<p>I found a place to eat and I broke the tables and the chairs and ate everything. Because I didn’t want the knights to eat there. And I broke the whole kitchen with a ginormous fire sword and I broke the whole room, even the walls. And I kept walking.</p>
+<p>I saw a throne, and there was a super bad king. He had a magic wand and he used the wand to throw fire storm clouds and they broke the roof with the fire. And I needed to hide but there were not places to hide and then he used his wand to throw poison TNT. I tried to get to the throne and sneaked into the throne and I broke his magic wand. And all the powers went everywhere.</p>
+<p>And I tried to get out of the castle because there was fire everywhere and I got out of the door and threw a TNT that I had to the castle and it exploded. No more castle. I went to my house and slept because it was night time.</p>
+<p class="fin">The End</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-deep-dark-battle"><header><h2>The Deep Dark Battle</h2><div class="by">by Julian · 317 words</div></header><p>Jay woke up and he thought to dig a hole. He was so tired of digging and he noticed that he was in the deepness. He noticed if he digs one more block he would fall down to the end of the world. And he didn’t break the block. And he keeps walking. He notiece that around him there were a lot of special blocks. He got his netherite pickaxe and he broke all the special blocks and got them for his inventory and he found a super special blocks. He notice dthat if he found 4 of those blocks the deep dark monster would come alive. And he broke that block. And got in his inventory.</p>
+<p>He found another of those blocks. P saw a skeleton and the skeleton threw an arrow to P’s face! But he missed!!!!!</p>
+<p>And daddy kicked the skeleton and he broke the skeleton’s bow and arrows. Jay and P kept walking and they found a special block and one more of those blocks that when you foind 4 of them the deep dark monster comes alive. And they noticed that they only needed 2 of those. Jay found 1 more and P found another 1. And so they had 4 in total. They put them in a square and the deep dark monster came alive! The deep dark monster started attacking them. And Jay was digging up up up up up up up up. And they got to their campfire.</p>
+<h3>Episode 2</h3>
+<p>They threw an arrow to the hole they made. And they landed in the deep dark monster’s face.  Jay and P found 90 zombies that were attacking them. And the 90 zombies noticed that there was a village, and attacked the village. All the villagers turned into zombie villagers.</p>
+<p>There were 78 zombie villagers. 98 illagers threw a trident into P’s face.</p>
+<p>P was dead, but Jay revived him.</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-magic-diamond"><header><h2>The Magic Diamond</h2><div class="by">by Julian · 376 words</div></header><p>Jay was lost in the jungle and he didn’t know what to do. And from his bag he got a torch and he noticed that there was a zombie. Jay went up a tree and jumped off the tree and landed on the zombie’s head and he was a dead zombie.</p>
+<p>He found a portal, he went inside the portal. And he appeared in a strange world. It was a world full of crystals but there were a lot of bad guys. And the portal broke. Jay guessed that he must stay in the world but he didn’t want to. And his idea was to build another portal but he didn’t have the correct blocks. Jay noticed that the world that he was in was 333 hours away and it was soooo dark. There was an Enderman, and he had sticky slime in his back. The Enderman threw the sticky slime to Jay and Jay was stuck.</p>
+<p>Diamond got Jay out of the sticky slime. But Diamond got stuck and Jay’s friend pulled Jay and Diamond from the sticky slime and he got them out. And then they decided to use their Netherite armor. And they put on the armor and they got a Netherite sword. And they took the slime that the Enderman had and they threw the slime to the Enderman, who got stuck. And Jay found a door. And he said ‘come Diamond!’ and Diamond said ‘I am coming!’ and Jay’s friend opened the door and they all went inside.</p>
+<p>It was a full of crystals castle there was a crystal monster and we used our Netherite sword to break his back. And we kept walking, we finally found the portal and we went inside but there was something strange happening. And that cant happen. They appeared in the Nether. And they got obsidian and built a rectangle made of obsidian and they got sift and silver and they fired the rectangle with it. And they become purple spirals.</p>
+<p>And they went inside the portal and appeared in the normal world and Jay saw the torch that I had dropped when Jay came into the portal. And Jay built a house in the normal world and they all slept in it.</p>
+<p class="fin">The End</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-boat-adventure"><header><h2>The Boat Adventure</h2><div class="by">by Julian · 107 words</div></header><p>I found a boat. And it went in inside. It was eating time in the boat. And I went to the restaurant and had a hamburger with potato chips.</p>
+<p>And I said “hi” to someone who was in the boat. And he said, “can I be your friend?” and I said “yes” and shared the hamburger and the fries.</p>
+<p>It was the end of eating time of the boat and the camptain of the boat said “we are both in the same room” and we crafted maps and watches. And we used the watch to see the time and it was almost night time.</p>
+<p class="fin">To be continued…</p><a class="top" href="#contents">↑ All stories</a></article>
+    <h2 class="group">Julian with Papa and Mama<small>Stories he made up with his parents, who helped write them down.</small></h2>
+    <article class="story" id="the-adventures-of-jay-his-friend-and-diamond"><header><h2>The Adventures of Jay, His Friend and Diamond</h2><div class="by">by Julian, papa, mama · 265 words</div></header><p>It was dark and Jay, his friend, and Diamond were sitting by the fire. Diamond saw the shadow of a skeleton and became afraid. Jay had an invisibility potion and drank it. He became invisible and snuck behind the skeleton. Jay got an axe and smashed the skeleton. Diamond was thankful and gave Jay a potion to turn normal. And Jay’s friend picked up the bones and fed them to the wolves who became their friends.</p>
+<p>They found a scary mansion. It was a ghost mansion. Everybody was scared but decided to go inside the mansion anyway. They opened the door, which made a squeaky noise. It was very dark inside. Fortunately, Jay remembered that he had a torch in his inventory. He got out the torch and they saw that it was full of ghosts, unfriendly ghosts.</p>
+<p>Jay, his friend, and Diamond got their weapons from their inventory and fought the unfriendly ghosts. Then the sun came up. And sun beam came through the window pointing to a spot on the wall. The window was so hot that it exploded and hit Diamond in her head. But it was nothing, she was ok and the three of them looked at the spot on the wall.</p>
+<p>They realized it looked like a hidden entrance. And a wizard came out of the spot. The wizard said: I can grant you three wishes. Diamond said: Open the door. Jay said: Give me an enchanted book. Jay’s friend said: Give me an enchantment table. Together they had a lot of power to craft any enchantment.</p>
+<p class="fin">To Be Continued…</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-black-castle"><header><h2>The Black Castle</h2><div class="by">by Julian, papi, and mami · 192 words</div></header><p>Jay and Diamond found a diamond. Diamond said, it’s all mine, it’s all mine because my name is Diamond!!! Jay became  Diamond said, “sorry Jay!” P said “stop, Diamond! There are diamonds for everyone, and each diamond has its own magic power.” Jay said, “it’s difficult to find diamonds, that means we have to share them.” Diamond agreed and they all went on an adventure to find more diamonds. Then P said “I know where there are more diamonds, a lot of them! They are in the Black Castle.” And they walked and they walked and 4499 days passed.</p>
+<p>And finally, on day 4500 they arrived at the Black Castle. They looked at the castle and said “how can we get in, there are no doors!” ? Maybe some blocks have hidden doors – said Diamond -- do you think that’s possible Jay and P? Jay thought that there were walls that had axes and he touched one and a door opened. They looked at the entrance and decided to get in. And then when they were in the door shut fast. They were trapped. 2,222 fire golems appeared.</p>
+<p class="fin">To be continued</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-bottomless-cave"><header><h2>The Bottomless Cave</h2><div class="by">by Julian, Mama, and Papa · 191 words</div></header><p>One day our hero threw a stone but he didn’t hear any noise. The stone fell in a very deep, dark, scary hole. And the hero went inside the hole. But he realized that he didn’t have any light. What is he going to do? He forgot his torches. “Can I craft a torch?” He wondered.</p>
+<p>And the heard a noise. It was a spider. It was glow in the dark spider. So he thought, if I find a stick and I combine it with spider web, I will have a glow in the dark torch.</p>
+<p>He crafted the glow in the dark torch and kept walking in the hole. He put one torch behind him and another one in front of him, and another one on top and he saw that the hole was not so deep, that he could climb it. He got his pickaxe and started to climb the out of the hole.</p>
+<p>Once he was outside he met some illagers and gave them shiny apples and potion and they became friendly. There were also 3 iron golems helping the villagers. And 1,000,000 snow golems.</p>
+<p class="fin">To be continued…</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="jay-and-i-in-the-lost-jungle-kingdom"><header><h2>Jay and I in the Lost Jungle Kingdom</h2><div class="by">by Papa, Julian, Mama · 268 words</div></header><p>There was a legend that a lost kingdom was in the middle of the mountain jungle. The kingdom disappeared years ago; no one knew how to find it. I asked the snow monkeys to give me the key to the kingdom. And they gave it to me. The key had a GPS incorporated and led me to the kingdom.</p>
+<p>Actually, this did not happen. It was a dream.</p>
+<p>I looked around and found a big door. But I didn’t have a key to open it. Jay grabbed his torch from his bag and lit the whole room. The walls were made of diamonds.</p>
+<p>Jay and I got pickaxes and tridents and tried to break the wall but we could not get close enough to it. The tridents touched the wall but didn’t break it they were so soft. We crafted a special trident-pickaxe that had 1,000,000 durability; we were able to break the wall with this special tool.</p>
+<p>And the walls cracked open and revealed a chest sitting on top of an obsidian block. Jay put his palms on the block and a secret compartment containing a golden key opened. Jay bravely took the key and the compartment shut down again. He then used the key to open the chest and inside it was a map. Jay and I took the map and run because the whole room started to collapse and we didn’t want to get trapped in there.</p>
+<p>Once we were safely outside, we realized that this adventure had made us really tired. We decided to sleep and continue our mission the next day.</p>
+<p class="fin">The End</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-minecraft-vacation"><header><h2>The Minecraft Vacation</h2><div class="by">by Julian, Papi, y Mami · 208 words</div></header><p>Jay, Papi, Mami, &amp; Alex went to the Minecraft World for vacation. But first, they needed to pack their bags. What do they need to bring to Minecraft?</p>
+<p>Jay said: “We need to bring a map!”</p>
+<p>“Good idea” – said Mami – “let’s bring a map and a compass”</p>
+<p>Then Papi, asked – “But how do we enter the Minecraft World?”</p>
+<p>Jay said – “There is a portal in a Castle. We need to bring beds to Minecraft”</p>
+<p>“Let’s drive to the Castle” – said Papi, “everyone bring your water bottles”.</p>
+<p>Our friends drove for hours and hours and they finally arrived to the Castle. But then the door was locked.</p>
+<p>“Oh no!” – said Mami, “how are going to enter?”</p>
+<p>Jay said: “No problem, I have my pickaxe!”. And he broke the door open. But then another door appeared, and a voice said: “You cannot break these doors, they are magical, and can only be opened with the magic key!”</p>
+<p>Alex said: “Goo Goo Baaa Baaa”. “Of course!” Jay said “Alex has the magic key!”.</p>
+<p>So they took Alex’s key and the used to open the door of the Castle.</p>
+<p>“The Castle was dark” – Mami said “Did we bring any Torches”</p>
+<p>Jay said “I brought torches!”</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-secret-treasure"><header><h2>The Secret Treasure</h2><div class="by">by Julian &amp; Papa · 312 words</div></header><p>One morning, our hero found a small key. The baby said “Go Go Ga Ga” when he saw the key. Our hero told the baby: “No, no, that’s not a toy”. The hero used his crafting table to build a toy key.</p>
+<p>They heard a noise in the yard. They looked at the door, and they a spider. But the hero remembered that the spiders only fight when it’s night-time. So he went back to craft more toys.</p>
+<p>The hero gave the baby the golden toy key. But that key was magic. It was not a toy, it was a real key to open a secret door. The baby took the key and ran with it. “Go Go Ga Ga” – he said. Our hero went after the baby. The baby was hidden in a corner. When the hero arrive he saw the key was glowing.</p>
+<p>The baby was tired, and he dropped the key. The hero took the key and the key started to move. The key wanted to go somewhere. Where? The key wanted to go to the basement. In the basement there was a big chest. The hero opened the check and saw some light. Very bright and colorful light.</p>
+<p>The baby got from the chest a toy and the hero got an armor and a sword. The magic key jumped and opened a secret door inside the chest. The baby and the hero went inside.</p>
+<p>When they entered, they saw the Nether. It was full of creepers, spiders, wizards, and Withers. The hero used his sword, and the baby cried very loud. The bad guys ran away frightened. So the hero and the baby won the battle without a fight.</p>
+<p>They went back through the door and arrived home. They were very hungry. They ate some fruit, they prepared their beds, and they slept all night.</p>
+<p class="fin">THE END</p><a class="top" href="#contents">↑ All stories</a></article><article class="story" id="the-treasure-of-the-ender-dragon"><header><h2>The Treasure of the Ender Dragon</h2><div class="by">by Julian, Papi and Mami · 285 words</div></header><p>Once upon a time one of Jay’s friends came and told him a story. The story said that there was a big treasure hidden in the Ender Dragon’s nest. But nobody knew how to get to his nest. Then Jay said: “ We only need to get to The End” “We need some wings to fly, up to the nest”. “Ok, let’s find some Elytre first, then we need to find how to get to The End” said P.</p>
+<p>So the friends went to the village to try to trade something in exchange for the Elytre. Jay said: “Wait! To get wings we have to get the End Boat”. M said “how do we find the End Boat? And why do we need it really? Can’t we just get Elytre and be done with it?”</p>
+<p>Jay said “The wings are in the End Boat!” “I have no idea” said M – “ Thank you for explaining it Jay”</p>
+<p>P said “Ok, let’s travel to the village that is close to the harbor, I’m sure someone there knows how to arrive to the End Boat”</p>
+<p>The friends got to the Village, and found a sailor that told them how to find the End Boat. The sailor said “but first you have to pass the three trials”.</p>
+<hr>
+<h3>The First Trail</h3>
+<p>Find a terracotta block and use a special pickaxe and have to finish in less that 5 minutes.</p>
+<h3>The Second Trail</h3>
+<p>You have to run around the castle.</p>
+<h3>The Third Trail</h3>
+<p>You have to find at least 10 diamonds in one minute.</p>
+<hr>
+<p>The heroes started to think how to do all that… but that’s a story to be told at another time.</p>
+<p class="fin">TO BE CONTINUED</p><a class="top" href="#contents">↑ All stories</a></article>
+  </main>
+  <footer>
+    <span>All stories © Julian. Shared privately with family and friends.</span>
+    <button class="theme" id="theme" type="button">Switch to dark</button>
+  </footer>
+</div>
+<script>
+const root=document.documentElement,tb=document.getElementById('theme');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const sync=()=>tb.textContent=isDark()?'Switch to light':'Switch to dark';
+tb.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';sync()};sync();
+</script>
+</body>
+</html>
