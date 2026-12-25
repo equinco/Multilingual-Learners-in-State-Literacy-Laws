@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Julian's Sprite Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECEEF4; --panel:#FFFFFF; --ink:#1A1D2B; --muted:#5D6278; --line:#D5D9E4;
+  --paper:#F5F3EE; --accent:#E2483D;
+  --uncommon:#2F8F46; --epic:#7A45D0; --legend:#C27A12;
+  --cursed:#6E4AA8; --shining:#C99512; --oceanic:#1F7FC4; --undead:#5C7A52; --base:#5D6278;
+  --shadow:0 1px 2px rgba(20,24,40,.08),0 6px 18px rgba(20,24,40,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13151F; --panel:#1D2030; --ink:#EEF0F7; --muted:#A3A8BE; --line:#2E3247;
+  --accent:#FF6B5E; --uncommon:#5FCB79; --epic:#B08CF5; --legend:#F0B54A;
+  --cursed:#A98BE6; --shining:#F2C94C; --oceanic:#5BB4F2; --undead:#9DBB90; --base:#A3A8BE;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --bg:#13151F; --panel:#1D2030; --ink:#EEF0F7; --muted:#A3A8BE; --line:#2E3247;
+  --accent:#FF6B5E; --uncommon:#5FCB79; --epic:#B08CF5; --legend:#F0B54A;
+  --cursed:#A98BE6; --shining:#F2C94C; --oceanic:#5BB4F2; --undead:#9DBB90; --base:#A3A8BE;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Atkinson Hyperlegible',system-ui,sans-serif;padding-inline:20px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:22px 60px}
+.sitenav{display:flex;gap:6px;margin-bottom:26px;font:500 13px 'JetBrains Mono',monospace}.sitenav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}.sitenav a[aria-current="page"]{color:var(--ink);border-color:var(--ink)}.sitenav a:hover{color:var(--ink)}
+
+header{display:grid;gap:10px;margin-bottom:22px}
+.eyebrow{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{max-width:62ch;margin:0;color:var(--muted)}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:4px}
+.intro .lede{font-size:17px;line-height:1.55}
+@media (max-width:760px){.intro{grid-template-columns:1fr;gap:14px}}
+.define{margin:0;padding:14px 18px;border:1px solid var(--line);border-radius:10px;display:grid;gap:4px}
+.define .word{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.define dfn{font-style:normal;font-weight:700;font-size:18px}
+.define .pos{font:500 12px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.04em}
+.define p{margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 13px 'JetBrains Mono',monospace;color:var(--muted)}
+.stats b{color:var(--ink);font-weight:500}
+
+.variants{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.vchip{flex:1 1 0;min-width:190px;display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left}
+.vchip i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--c)}
+.vchip b{display:block;font-size:14px}
+.vchip span{color:var(--muted);font-size:13px}
+.vchip[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.vchip:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 26px}
+
+.family{margin-top:34px}
+.fhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.fhead h2{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:24px;margin:0}
+.fhead p{margin:0;color:var(--muted);font-size:15px;flex:1 1 320px}
+.rar{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:var(--r);border:1.5px solid var(--r)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--panel);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;transition:transform .15s ease,opacity .2s ease}
+.card:hover{transform:translateY(-3px)}
+.card .pic{aspect-ratio:3/5;background:#F5F3EE;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:contain;display:block}
+.card .cap{padding:9px 11px 11px;border-top:3px solid var(--c);display:grid;gap:2px}
+.card .nm{font-weight:700;font-size:15px;line-height:1.25}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font:500 12px 'JetBrains Mono',monospace;color:var(--muted);font-variant-numeric:tabular-nums}
+.dim .card:not(.on){opacity:.28}
+
+footer{margin-top:50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.theme{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;cursor:pointer}
+
+/* viewer */
+dialog{border:0;padding:0;background:transparent;max-width:min(1000px,96vw);width:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,20,.78)}
+.view{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--panel);border-radius:14px;overflow:hidden;max-height:92vh}
+.view .big{background:#F5F3EE;display:flex;align-items:center;justify-content:center;min-height:0}
+.view .big img{max-width:100%;max-height:92vh;object-fit:contain;display:block}
+.view .info{padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.view .num{font:500 13px 'JetBrains Mono',monospace;color:var(--muted)}
+.view h3{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1.5px solid var(--c);color:var(--c)}
+.power h4{margin:0 0 2px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.power p{margin:0}
+.odds{display:flex;align-items:baseline;gap:8px}
+.odds b{font:500 28px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.odds span{color:var(--muted);font-size:13px}
+.nav{margin-top:auto;display:flex;gap:8px}
+.nav button{flex:1;font:inherit;font-size:14px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.nav .x{flex:0 0 auto}
+
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){
+  body{padding-inline:16px}
+  .grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .view{grid-template-columns:1fr;overflow:auto}
+  .view .big img{max-height:55vh}
+  .vchip{max-width:none;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html" aria-current="page">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html">Ink Drawings</a></nav>
+  <header>
+    <div class="eyebrow">Drawn by Julian · crayon &amp; marker · December 2026</div>
+    <h1>Julian's <span>Sprite</span> Index</h1>
+    <div class="intro">
+      <p class="lede">Every sprite is a power-up card for a game Julian invented. Each family comes in five versions: the base sprite plus Cursed, Shining, Oceanic and Undead, which each add their own twist. The odds number is how likely you are to find it.</p>
+      <div class="define" role="note" aria-label="What is a sprite?"><div class="word"><dfn>sprite</dfn><span class="pos">/sprīt/ · noun</span></div><p>In video games, a small picture of a character, creature or object that moves around the game. In old stories, a sprite is also a fairy or small magical spirit.</p></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="variants" id="variants" aria-label="Highlight a version"></div>
+  <p class="hint">Tap a version above to highlight it across every family. Tap any card to see it up close.</p>
+
+  <main id="families"></main>
+
+  <footer>
+    <span>All drawings © Julian. Shared privately with family and friends.</span>
+    <button class="theme" id="theme" type="button">Switch to dark</button>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Sprite card">
+  <div class="view">
+    <div class="big"><img id="vImg" alt=""></div>
+    <div class="info">
+      <div class="num" id="vNum"></div>
+      <h3 id="vName"></h3>
+      <div class="tags" id="vTags"></div>
+      <div class="power"><h4>Power</h4><p id="vPower"></p></div>
+      <div class="power" id="vExtraWrap"><h4 id="vExtraH"></h4><p id="vExtra"></p></div>
+      <div class="odds" id="vOddsWrap"><b id="vOdds"></b><span>odds</span></div>
+      <div class="nav">
+        <button type="button" id="prev">← Previous</button>
+        <button type="button" id="next">Next →</button>
+        <button type="button" class="x" id="close" aria-label="Close">✕</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const VARIANTS={
+  base:{label:'Base',effect:'The original sprite.'},
+  cursed:{label:'Cursed',effect:'Slow in water, but a higher chance to find rare items.'},
+  shining:{label:'Shining',effect:'Gain 25% damage, +25 HP and +25 shield.'},
+  oceanic:{label:'Oceanic',effect:'Heal HP and shield over time in water.'},
+  undead:{label:'Undead',effect:'Heal 2 HP or 2 shield when dealing damage with a shotgun or melee weapon.'}
+};
+const FAMILIES=[
+  {key:'zen',name:'Zen Sprite',rarity:'uncommon',start:1,power:'When attacked, get a shield bubble. Cooldown: 30 sec at max, 1 min at levels 1–4.',odds:['23.7','17.01','15.11','11.0107','4.7902']},
+  {key:'cloud',name:'Cloud Sprite',rarity:'uncommon',start:6,power:'Lets you double jump.',odds:['37.75','29.9','8.72','8.99','13.1']},
+  {key:'octopus',name:'Extinzo Octopus Sprite',rarity:'uncommon',start:11,power:'Gain octopus claws that let you climb up walls.',odds:['17.79','15.19','11.00','10.271','9.12801']},
+  {key:'bone',name:'Bone Sprite',rarity:'uncommon',start:16,power:'If eliminated, respawn with 50 HP, and the player who eliminated you is stunned for 20 sec but also immune to damage.',odds:['12.021','10.007','8.5','7.77','5.99']},
+  {key:'spider',name:'Ten-Eyed Spider Sprite',rarity:'epic',start:41,power:'Lets you activate a thermal camera and warns you when enemies are sneaking up on you.',odds:['4.724','3.82','3.11','3.544','3.1111112']},
+  {key:'war',name:'War Leader Sprite',rarity:'epic',start:46,power:'Gain ∞ ammo, but take 10% more damage.',odds:['4.00','3.00','3.01','3.1','2.89']}
+];
+const ORDER=['base','cursed','shining','oceanic','undead'];
+const SPRITES=[];
+FAMILIES.forEach(f=>ORDER.forEach((v,i)=>{
+  const n=f.start+i;
+  SPRITES.push({num:n,img:`sprites-final/sprite-${String(n).padStart(2,'0')}.jpg`,family:f.key,variant:v,rarity:f.rarity,
+    name:(v==='base'?'':VARIANTS[v].label+' ')+f.name,power:f.power,extra:v==='base'?null:VARIANTS[v].effect,odds:f.odds[i]});
+}));
+const EMPERORS=[
+  {img:'sprites-final/sprite-emperor.jpg',name:'Emperor Sprite',power:'Take 30% less damage.'},
+  {img:'sprites-final/sprite-inverse-emperor.jpg',name:'Inverse Emperor Sprite',power:'Take 30% more damage, but gain +5 HP and +2 damage per elimination.',note:'Julian wrote “Inverse” and then the same word backwards underneath: esrevnI.'},
+  {img:'sprites-final/sprite-chaos.jpg',name:'Chaos Equivalent Sprite',power:'All DMR and sniper-class weapons fire explosive projectiles.'}
+];
+EMPERORS.forEach(e=>SPRITES.push(Object.assign({num:null,family:'emperor',variant:'special',rarity:'legend',extra:e.note||null,odds:null},e)));
+
+const $=id=>document.getElementById(id);
+const cssVar=n=>`var(--${n})`;
+$('stats').innerHTML=`<span><b>${SPRITES.length}</b> sprites</span><span><b>${FAMILIES.length+1}</b> families</span><span><b>${SPRITES.filter(s=>s.rarity==='epic').length}</b> epic</span>`;
+
+// version chips
+const vbox=$('variants');
+ORDER.forEach(v=>{
+  const b=document.createElement('button');b.type='button';b.className='vchip';b.id='chip-'+v;
+  b.style.setProperty('--c',cssVar(v));b.setAttribute('aria-pressed','false');
+  b.innerHTML=`<i></i><div><b>${VARIANTS[v].label}</b><span>${VARIANTS[v].effect}</span></div>`;
+  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';
+    vbox.querySelectorAll('.vchip').forEach(c=>c.setAttribute('aria-pressed','false'));
+    if(on)b.setAttribute('aria-pressed','true');
+    document.body.classList.toggle('dim',on);
+    document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',on&&c.dataset.v===v));};
+  vbox.appendChild(b);
+});
+
+// family sections
+const fam=$('families');
+function cardEl(s,idx){
+  const c=document.createElement('button');c.type='button';c.className='card';c.dataset.v=s.variant;c.id='card-'+idx;
+  const col=s.variant==='special'?'legend':s.variant;c.style.setProperty('--c',cssVar(col));
+  c.innerHTML=`<div class="pic"><img src="${s.img}" alt="${s.name}, drawn by Julian" loading="lazy"></div>
+   <div class="cap"><div class="nm">${s.name}</div><div class="meta"><span>${s.num?'#'+s.num:'—'}</span><span>${s.odds?'odds '+s.odds:''}</span></div></div>`;
+  c.onclick=()=>openView(idx);return c;
+}
+FAMILIES.concat([{key:'emperor',name:'The Emperors',rarity:'legend',power:'A loose page of three one-of-a-kind sprites, drawn without card frames.'}]).forEach(f=>{
+  const sec=document.createElement('section');sec.className='family';sec.id='fam-'+f.key;
+  sec.innerHTML=`<div class="fhead"><h2>${f.name.replace(' Sprite','')}</h2><span class="rar" style="--r:${cssVar(f.rarity)}">${f.rarity==='legend'?'one of a kind':f.rarity}</span><p>${f.power}</p></div>`;
+  const g=document.createElement('div');g.className='grid'+(f.key==='emperor'?' three':'');
+  SPRITES.forEach((s,i)=>{if(s.family===f.key)g.appendChild(cardEl(s,i))});
+  sec.appendChild(g);fam.appendChild(sec);
+});
+
+// viewer
+const dlg=$('viewer');let cur=0;
+function openView(i){cur=(i+SPRITES.length)%SPRITES.length;const s=SPRITES[cur];
+  $('vImg').src=s.img;$('vImg').alt=s.name+', drawn by Julian';
+  $('vNum').textContent=s.num?'Card #'+s.num:'Loose page';
+  $('vName').textContent=s.name;
+  const col=s.variant==='special'?'legend':s.variant;
+  $('vTags').innerHTML=`<span class="tag" style="--c:${cssVar(s.rarity)}">${s.rarity==='legend'?'one of a kind':s.rarity}</span>`+(s.variant!=='special'?`<span class="tag" style="--c:${cssVar(col)}">${VARIANTS[s.variant].label}</span>`:'');
+  $('vPower').textContent=s.power;
+  $('vExtraWrap').hidden=!s.extra;
+  $('vExtraH').textContent=s.variant==='special'?'Note':VARIANTS[s.variant]?.label+' bonus';
+  $('vExtra').textContent=s.extra||'';
+  $('vOddsWrap').hidden=!s.odds;$('vOdds').textContent=s.odds||'';
+  if(!dlg.open)dlg.showModal();
+}
+$('prev').onclick=()=>openView(cur-1);$('next').onclick=()=>openView(cur+1);$('close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')openView(cur+1);if(e.key==='ArrowLeft')openView(cur-1);});
+dlg.addEventListener('close',()=>{const c=$('card-'+cur);c&&c.focus()});
+
+// theme toggle
+const root=document.documentElement,tb=$('theme');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const sync=()=>tb.textContent=isDark()?'Switch to light':'Switch to dark';
+tb.onclick=()=>{root.dataset.theme=isDark()?'light':'dark';sync()};sync();
+</script>
+</body>
+</html>
