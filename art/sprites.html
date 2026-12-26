@@ -104,7 +104,9 @@ dialog::backdrop{background:rgba(10,12,20,.78)}
 .odds{display:flex;align-items:baseline;gap:8px}
 .odds b{font:500 28px 'Andika',system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .odds span{color:var(--muted);font-size:13px}
-.nav{margin-top:auto;display:flex;gap:8px}
+.copy{margin-top:auto;font:inherit;font-size:14px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible,.nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav{margin-top:8px;display:flex;gap:8px}
 .nav button{flex:1;font:inherit;font-size:14px;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .nav .x{flex:0 0 auto}
 
@@ -164,10 +166,11 @@ dialog::backdrop{background:rgba(10,12,20,.78)}
       <div class="power"><h4>Power</h4><p id="vPower"></p></div>
       <div class="power" id="vExtraWrap"><h4 id="vExtraH"></h4><p id="vExtra"></p></div>
       <div class="odds" id="vOddsWrap"><b id="vOdds"></b><span>odds</span></div>
+      <button type="button" class="copy" id="copy">Copy link to this card</button>
       <div class="nav">
         <button type="button" id="prev">← Previous</button>
         <button type="button" id="next">Next →</button>
-        <button type="button" class="x" id="close" aria-label="Close">✕</button>
+        <button type="button" class="x" id="close" aria-label="Close" autofocus>✕</button>
       </div>
     </div>
   </div>
@@ -240,6 +243,7 @@ FAMILIES.concat([{key:'emperor',name:'The Emperors',rarity:'legend',power:'A loo
 
 // viewer
 const dlg=$('viewer');let cur=0;
+const slug=t=>t.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function openView(i){cur=(i+SPRITES.length)%SPRITES.length;const s=SPRITES[cur];
   $('vImg').src=s.img;$('vImg').alt=s.name+', drawn by Julian';
   $('vNum').textContent=s.num?'Card #'+s.num:'Loose page';
@@ -251,13 +255,19 @@ function openView(i){cur=(i+SPRITES.length)%SPRITES.length;const s=SPRITES[cur];
   $('vExtraH').textContent=s.variant==='special'?'Note':VARIANTS[s.variant]?.label+' bonus';
   $('vExtra').textContent=s.extra||'';
   $('vOddsWrap').hidden=!s.odds;$('vOdds').textContent=s.odds||'';
+  history.replaceState(null,'','#'+slug(s.name));$('copy').textContent='Copy link to this card';
   if(!dlg.open)dlg.showModal();
 }
 $('prev').onclick=()=>openView(cur-1);$('next').onclick=()=>openView(cur+1);$('close').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener('keydown',e=>{if(!dlg.open)return;if(e.key==='ArrowRight')openView(cur+1);if(e.key==='ArrowLeft')openView(cur-1);});
-dlg.addEventListener('close',()=>{const c=$('card-'+cur);c&&c.focus()});
+dlg.addEventListener('close',()=>{history.replaceState(null,'',location.pathname+location.search);const c=$('card-'+cur);c&&c.focus()});
 
+$('copy').onclick=async()=>{const url=location.href.split('#')[0]+'#'+slug(SPRITES[cur].name);
+  try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement('textarea');t.value=url;dlg.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  $('copy').textContent='Link copied ✓'};
+const fromLink=()=>{const h=decodeURIComponent(location.hash.slice(1));const k=SPRITES.findIndex(s=>slug(s.name)===h);if(k>-1)openView(k)};
+fromLink();addEventListener('hashchange',fromLink);
 // theme toggle
 const root=document.documentElement,tb=$('theme');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
