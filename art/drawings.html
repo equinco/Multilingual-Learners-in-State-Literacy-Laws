@@ -49,6 +49,8 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 .view button{font:inherit;font-size:14px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 @media (max-width:640px){body{padding-inline:16px}.wall{columns:2 150px;column-gap:12px}.piece{margin-bottom:12px}.piece .pic{padding:8px}}
 @media (prefers-reduced-motion:reduce){.piece{transition:none}.piece:hover{transform:none}}
+  .pic img.edge{border:1px solid #DAD6CC;box-sizing:border-box}
+  [data-theme="dark"] .pic img.edge{border-color:#6A6670}
 </style>
 </head>
 <body>
@@ -81,16 +83,17 @@ const DRAWINGS=[
  {src:'drawings/drawing-07.jpg',title:'Galactic Star Lion',w:1408,h:1043,group:'Creatures'},
  {src:'drawings/drawing-13.jpg',title:'Monochrome Winged Totem Sketch',w:1086,h:1367,group:'Creatures'},
  {src:'drawings/drawing-19.jpg',title:'TV-Head Figure',w:894,h:1304,group:'Creatures'},
+ {src:'drawings/drawing-20.jpg',title:'Sky Battle',w:1374,h:1054,group:'Creatures',edge:1},
  {src:'drawings/drawing-15.jpg',title:'Territory #4',w:1279,h:1181,group:'Cities & Territories'},
  {src:'drawings/drawing-16.jpg',title:'Angus City',w:1733,h:1800,group:'Cities & Territories'},
  {src:'drawings/drawing-04.jpg',title:'Death Tower',w:575,h:1230,group:'Cities & Territories'},
- {src:'drawings/drawing-14.jpg',title:'Crystal Beach',w:1427,h:1102,group:'Cities & Territories'}
+ {src:'drawings/drawing-14.jpg',title:'Crystal Beach',w:1427,h:1102,group:'Cities & Territories',edge:1}
 ];
 const $=id=>document.getElementById(id),wall=$('wall'),dlg=$('viewer');let cur=0;
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 DRAWINGS.forEach((d,i)=>{
   const b=document.createElement('div');b.className='piece';
-  b.innerHTML=`<button type="button" class="pic" id="p${i}" aria-label="Open ${esc(d.title)} full size"><img src="${d.src}" width="${d.w}" height="${d.h}" alt="${esc(d.title)}, drawn by Julian" loading="lazy"></button><div class="cap"><span class="nm" id="t${i}">${esc(d.title)}</span></div>`;
+  b.innerHTML=`<button type="button" class="pic" id="p${i}" aria-label="Open ${esc(d.title)} full size"><img${d.edge?' class="edge"':''} src="${d.src}" width="${d.w}" height="${d.h}" alt="${esc(d.title)}, drawn by Julian" loading="lazy"></button><div class="cap"><span class="nm" id="t${i}">${esc(d.title)}</span></div>`;
   let g=document.querySelector(`[data-g="${d.group}"] .wall`);
   if(!g){const sec=document.createElement('section');sec.className='group';sec.dataset.g=d.group;const n=DRAWINGS.filter(x=>x.group===d.group).length;
     sec.innerHTML=`<h2>${esc(d.group)} <small>${n} ${n===1?'drawing':'drawings'}</small></h2><div class="wall"></div>`;wall.appendChild(sec);g=sec.querySelector('.wall')}
