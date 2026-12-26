@@ -32,13 +32,15 @@ h1 span{color:var(--accent)}
 .panel{margin:0;background:var(--panel);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
 .panel a{display:flex;align-items:center;justify-content:center;background:var(--paper);padding:14px}
 .panel.rowa a{height:250px}
-.panel.sq a{aspect-ratio:1/1}
+.panel.sq a{position:relative;aspect-ratio:1/1;padding:0}
+.panel.sq img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);max-width:none!important;max-height:none;object-fit:contain}
 .panel img{display:block;width:auto;height:auto;max-height:100%;border-radius:3px}
 .panel.w6 img{max-height:340px}
 .panel.w6:last-child img{max-height:460px}
 .panel figcaption{flex:1;display:flex;gap:12px;align-items:baseline;padding:12px 16px 14px;border-top:1px solid var(--line)}
 .panel .num{font-family:'Bungee',system-ui,sans-serif;font-size:20px;color:var(--accent);line-height:1;min-width:1.2em}
 .panel p{margin:0;font-size:16px}
+.panel .stop{display:block;margin-top:6px;font-style:normal;font-size:14px;color:var(--muted)}
 .whole{margin-top:44px;max-width:680px}
 .whole h2{margin-bottom:14px}
 .full{margin:0;background:var(--panel);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
@@ -55,7 +57,7 @@ footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid va
 </head>
 <body>
 <div class="wrap">
-  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html">Ink Drawings</a><a href="color.html">Color</a><a href="comic.html" aria-current="page">Live Not Die</a><a href="stories.html">Stories</a></nav>
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html">Ink &amp; Color</a><a href="comic.html" aria-current="page">Live Not Die</a><a href="stories.html">Stories</a></nav>
   <header>
     <div class="eyebrow">A comic written and drawn by Julian · pen on paper</div>
     <h1>Live Not <span>Die</span></h1>
@@ -64,15 +66,15 @@ footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid va
   </header>
   <section class="story" aria-labelledby="story-h">
     <h2 id="story-h">Panel by panel</h2>
-    <p class="sub">Captions follow Julian’s own outline of the story.</p>
+    <p class="sub">Each caption is Julian’s own words, copied from the outline he wrote before drawing, spelling and all.</p>
     <div class="cgrid">
-      <figure class="panel w4 rowa"><a href="comic/panel-1.jpg" target="_blank" rel="noopener"><img src="comic/panel-1.jpg" width="577" height="158" alt="Panel 1 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,1154px)"></a><figcaption><span class="num">1</span><p>A person chops wood to build a house, while monsters wait right next to him.</p></figcaption></figure>
-      <figure class="panel w2 rowa"><a href="comic/panel-2.jpg" target="_blank" rel="noopener"><img src="comic/panel-2.jpg" width="137" height="162" alt="Panel 2 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,274px)"></a><figcaption><span class="num">2</span><p>The Evil Rock King, wearing the death crown.</p></figcaption></figure>
-      <figure class="panel w2 sq"><a href="comic/panel-3.jpg" target="_blank" rel="noopener"><img src="comic/panel-3.jpg" width="229" height="283" alt="Panel 3 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,458px)"></a><figcaption><span class="num">3</span><p>The person finds a dragon and uses it to defeat the monsters. It starts to rain.</p></figcaption></figure>
-      <figure class="panel w2 sq"><a href="comic/panel-4.jpg" target="_blank" rel="noopener"><img src="comic/panel-4.jpg" width="312" height="264" alt="Panel 4 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,624px)"></a><figcaption><span class="num">4</span><p>Thunder crashes and the Rock King attacks. The person has to face the dragon before the dragon turns on him.</p></figcaption></figure>
-      <figure class="panel w2 sq"><a href="comic/panel-5.jpg" target="_blank" rel="noopener"><img src="comic/panel-5.jpg" width="257" height="232" alt="Panel 5 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,514px)"></a><figcaption><span class="num">5</span><p>The Rock King falls and turns to stone. The rain stops, and the evil moon wakes up with a dagger in its eye.</p></figcaption></figure>
-      <figure class="panel w6"><a href="comic/panel-6.jpg" target="_blank" rel="noopener"><img src="comic/panel-6.jpg" width="854" height="279" alt="Panel 6 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,982px)"></a><figcaption><span class="num">6</span><p>Morning. The sun wakes up, a killer tree and an evil cloud call up zombies, and a giant rock guards a sword in the sanctuary.</p></figcaption></figure>
-      <figure class="panel w6"><a href="comic/row-4.jpg" target="_blank" rel="noopener"><img src="comic/row-4.jpg" width="906" height="255" alt="Fourth row of the comic page" loading="lazy" style="max-width:min(100%,1041px)"></a><figcaption><span class="num">7</span><p>At midday the person has a sword, and a boulder gives chase. Julian’s written story stops here.</p></figcaption></figure>
+      <figure class="panel w4 rowa"><a href="comic/panel-1.jpg" target="_blank" rel="noopener"><img src="comic/panel-1.jpg" width="577" height="158" alt="Panel 1 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,1154px)"></a><figcaption><span class="num">1</span><p>“a person holding an axe chopping wood to build a house while there's monsters right next to him.”</p></figcaption></figure>
+      <figure class="panel w2 rowa"><a href="comic/panel-2.jpg" target="_blank" rel="noopener"><img src="comic/panel-2.jpg" width="137" height="162" alt="Panel 2 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,274px)"></a><figcaption><span class="num">2</span><p>“an Evil Rock King with blood all over him and the death crown.”</p></figcaption></figure>
+      <figure class="panel w2 sq"><a href="comic/panel-3.jpg" target="_blank" rel="noopener"><img src="comic/panel-3.jpg" width="229" height="283" alt="Panel 3 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,458px)"></a><figcaption><span class="num">3</span><p>“the person finds a dragon and uses the dragon for his own good and defeats the monsters. And there is blood all over the arena-field. It started raining.”</p></figcaption></figure>
+      <figure class="panel w2 sq"><a href="comic/panel-4.jpg" target="_blank" rel="noopener"><img src="comic/panel-4.jpg" width="312" height="264" alt="Panel 4 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,624px)"></a><figcaption><span class="num">4</span><p>“there is lots of thunder that the person must avoid and the evil rock king is attacking and blood is dripping everywhere and the dragon got killed by the person because the person knew if he didn't kill the dragon the dragon would kill him.”</p></figcaption></figure>
+      <figure class="panel w2 sq"><a href="comic/panel-5.jpg" target="_blank" rel="noopener"><img src="comic/panel-5.jpg" width="257" height="232" alt="Panel 5 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,514px)"></a><figcaption><span class="num">5</span><p>“the rock king died and turned into a bloody stone and it stopped raining. The evil moon awakened dripping blood everywhere because it had a dagger stabbed in its eye.”</p></figcaption></figure>
+      <figure class="panel w6"><a href="comic/panel-6.jpg" target="_blank" rel="noopener"><img src="comic/panel-6.jpg" width="854" height="279" alt="Panel 6 of Live Not Die, drawn by Julian" loading="lazy" style="max-width:min(100%,982px)"></a><figcaption><span class="num">6</span><p>“it is morning and the bloody sun has awakened there is also a deadly killing machine tree with blood bleeding eyes and an evil bloody cloud with a humungous pitch black mouth and eyes that summons monstery zombies and the person is trying to get a sword from a sanctuary but he cannot, because there is a huge giant deadly rock that can suck you up and swallow you.”</p></figcaption></figure>
+      <figure class="panel w6"><a href="comic/row-4.jpg" target="_blank" rel="noopener"><img src="comic/row-4.jpg" width="906" height="255" alt="Fourth row of the comic page" loading="lazy" style="max-width:min(100%,1041px)"></a><figcaption><span class="num">7</span><p>“it is midday. The combination S [sun] &amp; M [moon] has appeared and the person has a sword and there is a boulder chasing” <em class="stop">His written story stops here.</em></p></figcaption></figure>
       <figure class="panel w6"><a href="comic/row-5.jpg" target="_blank" rel="noopener"><img src="comic/row-5.jpg" width="906" height="462" alt="Last row of the comic page" loading="lazy" style="max-width:min(100%,1041px)"></a><figcaption><p>The last row has no words yet. The battle keeps going in pictures.</p></figcaption></figure>
     </div>
   </section>

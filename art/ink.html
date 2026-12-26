@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Julian's Ink Drawings</title>
+<title>Julian's Ink &amp; Color</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -51,11 +51,11 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 </head>
 <body>
 <div class="wrap">
-  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html" aria-current="page">Ink Drawings</a><a href="color.html">Color</a><a href="comic.html">Live Not Die</a><a href="stories.html">Stories</a></nav>
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html" aria-current="page">Ink &amp; Color</a><a href="comic.html">Live Not Die</a><a href="stories.html">Stories</a></nav>
   <header>
-    <div class="eyebrow">Drawn by Julian · black marker on paper</div>
-    <h1>Julian's <span>Ink</span> Drawings</h1>
-    <p class="lede">Big black-marker worlds packed with patterns: tubes, triangles, dots and cross-hatching. Tap a drawing to see every detail full size.</p>
+    <div class="eyebrow">Drawn by Julian · black marker, crayon, colored pencil &amp; marker</div>
+    <h1>Ink &amp; <span>Color</span></h1>
+    <p class="lede">Big black-marker worlds packed with patterns, and maps, cities and letters filled in with bright crayon and marker. Tap a drawing to see every detail full size.</p>
   </header>
   <main class="wall" id="wall"></main>
   <footer>
@@ -75,8 +75,13 @@ dialog::backdrop{background:rgba(10,12,20,.82)}
 <script>
 const DRAWINGS=[
  {src:'ink/ink-01.jpg',title:'Xynnz',w:2400,h:1881},
- {src:'drawings/drawing-03.jpg',title:'Zockex N',w:1398,h:1106},
- {src:'drawings/drawing-18.jpg',title:'Zockex N - Fragment',w:1406,h:1800}
+ {src:'drawings/drawing-02.jpg',title:'Territory #3',w:1800,h:1615},
+ {src:'ink/zockex-n-detail.jpg',title:'Zockex N - Detail',w:820,h:820},
+ {src:'drawings/drawing-05.jpg',title:'Bulzixi city',w:1656,h:1800},
+ {src:'drawings/drawing-18.jpg',title:'Zockex N - Fragment',w:1406,h:1800},
+ {src:'ink/xynnz-detail.jpg',title:'Xynnz - Detail',w:850,h:850},
+ {src:'drawings/drawing-08.jpg',title:'Color',w:1103,h:631},
+ {src:'drawings/drawing-03.jpg',title:'Zockex N',w:1398,h:1106}
 ];
 const $=id=>document.getElementById(id),wall=$('wall'),dlg=$('viewer');let cur=0;
 if(DRAWINGS.length<3)wall.classList.add('solo');

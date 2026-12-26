@@ -45,11 +45,15 @@ footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid va
 @media (prefers-reduced-motion:reduce){.room{transition:none}.room:hover{transform:none}}
 .cover.quote{display:flex;align-items:center;justify-content:center;padding:28px;background:var(--paper)}
 .cover.quote p{font-family:'Bungee',system-ui,sans-serif;font-size:clamp(22px,3vw,34px);line-height:1.15;color:#C23A30;margin:0;text-align:center;text-wrap:balance}
+.room.wide{grid-column:1/-1;flex-direction:row}
+.room.wide .cover{flex:0 0 42%;aspect-ratio:auto;max-height:460px}
+.room.wide .body{justify-content:center}
+@media (max-width:700px){.rooms{grid-template-columns:1fr}.room.wide{flex-direction:column}.room.wide .cover{flex:none;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="sitenav" aria-label="Galleries"><a href="index.html" aria-current="page">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html">Ink Drawings</a><a href="color.html">Color</a><a href="comic.html">Live Not Die</a><a href="stories.html">Stories</a></nav>
+  <nav class="sitenav" aria-label="Galleries"><a href="index.html" aria-current="page">Home</a><a href="sprites.html">Sprite Index</a><a href="drawings.html">Drawings</a><a href="ink.html">Ink &amp; Color</a><a href="comic.html">Live Not Die</a><a href="stories.html">Stories</a></nav>
   <header>
     <div class="eyebrow">A private gallery · drawings by Julian</div>
     <h1>Julian's <span>Art</span></h1>
@@ -68,20 +72,15 @@ footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid va
     </a>
     <a class="room" href="ink.html">
       <div class="cover"><img src="ink/ink-01.jpg" alt=""></div>
-      <div class="body"><div class="row"><h2>Ink Drawings</h2><span class="count">3 drawings</span></div>
-        <p>Black-marker worlds packed with patterns, starting with Xynnz.</p><span class="go">See the ink drawings →</span></div>
-    </a>
-    <a class="room" href="color.html">
-      <div class="cover"><img src="drawings/drawing-02.jpg" alt=""></div>
-      <div class="body"><div class="row"><h2>Color</h2><span class="count">3 drawings</span></div>
-        <p>Maps, cities and letters in bright crayon and marker.</p><span class="go">See the color drawings →</span></div>
+      <div class="body"><div class="row"><h2>Ink &amp; Color</h2><span class="count">8 drawings</span></div>
+        <p>Black-marker worlds packed with patterns, plus maps and cities in bright crayon and marker.</p><span class="go">See ink &amp; color →</span></div>
     </a>
     <a class="room" href="comic.html">
       <div class="cover"><img src="comic/page.jpg" alt=""></div>
       <div class="body"><div class="row"><h2>Live Not Die</h2><span class="count">a comic</span></div>
         <p>Julian's comic, Death Apocalypse: a dragon, the Evil Rock King and a world that keeps fighting back. Written and drawn on one page.</p><span class="go">Read the comic →</span></div>
     </a>
-    <a class="room" href="stories.html">
+    <a class="room wide" href="stories.html">
       <div class="cover quote"><p>“What the heck? This is not the end!!”</p></div>
       <div class="body"><div class="row"><h2>Stories</h2><span class="count">15 stories</span></div>
         <p>Typed-up adventures: crafting days, potion days, deep dark battles and a hero named Birthday Party. Eight by Julian, seven made up with Papa and Mama.</p><span class="go">Read the stories →</span></div>
