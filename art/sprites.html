@@ -49,6 +49,17 @@ h1 span{color:var(--accent)}
 .stats{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 13px 'Andika',system-ui,sans-serif;color:var(--muted)}
 .stats b{color:var(--ink);font-weight:500}
 
+.pages{margin:46px 0 10px;border-top:1px solid var(--line);padding-top:26px}
+.pages h2{font-family:'Bungee',system-ui,sans-serif;font-weight:400;font-size:22px;margin:0 0 4px}
+.pages .sub{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:70ch}
+.pagegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.pagegrid figure{margin:0;background:var(--panel);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.pagegrid a{display:block;background:var(--paper);padding:10px}
+.pagegrid img{display:block;width:100%;height:auto;border-radius:3px}
+.pagegrid figcaption{padding:10px 14px 12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-top:1px solid var(--line);font-size:14px}
+.pagegrid figcaption b{font-weight:700}
+.pagegrid figcaption span{font:500 12px 'Andika',system-ui,sans-serif;color:var(--muted)}
+@media (max-width:700px){.pagegrid{grid-template-columns:1fr}}
 .variants{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
 .vchip{flex:1 1 0;min-width:190px;display:flex;gap:8px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;cursor:pointer;color:var(--ink);font-family:inherit;text-align:left}
 .vchip i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--c)}
@@ -125,6 +136,17 @@ dialog::backdrop{background:rgba(10,12,20,.78)}
   <p class="hint">Tap a version above to highlight it across every family. Tap any card to see it up close.</p>
 
   <main id="families"></main>
+
+  <section class="pages" aria-labelledby="pages-h">
+    <h2 id="pages-h">The original pages</h2>
+    <p class="sub">This is how Julian drew them: whole sheets of cards, divided by hand, with his page labels in the corners. The photos are brightened so the crayon shows. Tap a page to see it full size.</p>
+    <div class="pagegrid">
+      <figure><a href="pages/page-1.jpg" target="_blank" rel="noopener"><img src="pages/page-1.jpg" width="1969" height="1534" alt="Julian's first sprite page, cards 1 to 10" loading="lazy"></a><figcaption><b>Page 1</b><span>Zen and Cloud · #1–10</span></figcaption></figure>
+      <figure><a href="pages/page-2.jpg" target="_blank" rel="noopener"><img src="pages/page-2.jpg" width="1975" height="1528" alt="Julian's second sprite page, cards 11 to 20" loading="lazy"></a><figcaption><b>Page 2</b><span>Extinzo Octopus and Bone · #11–20</span></figcaption></figure>
+      <figure><a href="pages/page-5.jpg" target="_blank" rel="noopener"><img src="pages/page-5.jpg" width="1979" height="1531" alt="Julian's fifth sprite page, cards 41 to 50" loading="lazy"></a><figcaption><b>Page 5</b><span>Ten-Eyed Spider and War Leader · #41–50</span></figcaption></figure>
+      <figure><a href="pages/page-loose.jpg" target="_blank" rel="noopener"><img src="pages/page-loose.jpg" width="2000" height="1082" alt="Julian's loose page with the Emperor, Inverse Emperor and Chaos sprites" loading="lazy"></a><figcaption><b>Loose page</b><span>The Emperors</span></figcaption></figure>
+    </div>
+  </section>
 
   <footer>
     <span>All drawings © Julian. Shared privately with family and friends.</span>
