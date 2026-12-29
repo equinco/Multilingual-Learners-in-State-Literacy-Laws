@@ -205,10 +205,17 @@ const EMPERORS=[
   {img:'sprites-final/sprite-chaos.jpg',name:'Chaos Equivalent Sprite',power:'All DMR and sniper-class weapons fire explosive projectiles.'}
 ];
 EMPERORS.forEach(e=>SPRITES.push(Object.assign({num:null,family:'emperor',variant:'special',rarity:'legend',extra:e.note||null,odds:null},e)));
+const EMPCARDS=[
+  {img:'sprites-final/sprite-bright-emperor.jpg',name:'Bright Emperor Sprite',card:1,odds:'0.5',power:'+25 HP and shield. Marks nearby opponents in the storm.'},
+  {img:'sprites-final/sprite-keeper-of-all-darkness.jpg',name:'Keeper of All Darkness Emperor Sprite',card:2,odds:'0.1',power:'+25 HP and shield. Its boxed power: “Sucker of HP.”'},
+  {img:'sprites-final/sprite-rainbow-emperor.jpg',name:'Rainbow Emperor Sprite',card:3,odds:'0.5',power:'+25 HP and shield. After an elimination, become invulnerable for 10 sec.'},
+  {img:'sprites-final/sprite-mega-emperor.jpg',name:'Mega Emperor Sprite',card:4,odds:'0.075',power:'Gain +100 HP and shield.'}
+];
+EMPCARDS.forEach(e=>SPRITES.push(Object.assign({num:null,family:'empcards',variant:'special',rarity:'legend',extra:null},e)));
 
 const $=id=>document.getElementById(id);
 const cssVar=n=>`var(--${n})`;
-$('stats').innerHTML=`<span><b>${SPRITES.length}</b> sprites</span><span><b>${FAMILIES.length+1}</b> families</span><span><b>${SPRITES.filter(s=>s.rarity==='epic').length}</b> epic</span>`;
+$('stats').innerHTML=`<span><b>${SPRITES.length}</b> sprites</span><span><b>${FAMILIES.length+2}</b> families</span><span><b>${SPRITES.filter(s=>s.rarity==='epic').length}</b> epic</span>`;
 
 // version chips
 const vbox=$('variants');
@@ -230,12 +237,12 @@ function cardEl(s,idx){
   const c=document.createElement('button');c.type='button';c.className='card';c.dataset.v=s.variant;c.id='card-'+idx;
   const col=s.variant==='special'?'legend':s.variant;c.style.setProperty('--c',cssVar(col));
   c.innerHTML=`<div class="pic"><img src="${s.img}" alt="${s.name}, drawn by Julian" loading="lazy"></div>
-   <div class="cap"><div class="nm">${s.name}</div><div class="meta"><span>${s.num?'#'+s.num:'—'}</span><span>${s.odds?'odds '+s.odds:''}</span></div></div>`;
+   <div class="cap"><div class="nm">${s.name}</div><div class="meta"><span>${s.num?'#'+s.num:s.card?'#'+s.card:'—'}</span><span>${s.odds?'odds '+s.odds:''}</span></div></div>`;
   c.onclick=()=>openView(idx);return c;
 }
-FAMILIES.concat([{key:'emperor',name:'The Emperors',rarity:'legend',power:'A loose page of three one-of-a-kind sprites, drawn without card frames.'}]).forEach(f=>{
+FAMILIES.concat([{key:'emperor',name:'The Emperors',rarity:'legend',power:'A loose page of three one-of-a-kind sprites, drawn without card frames.'},{key:'empcards',name:'Emperor Cards',rarity:'legend',power:'Four emperor cards drawn on one strip, each marked “SMS” in the corner. With odds from 0.075 to 0.5, they are the rarest cards in his set.'}]).forEach(f=>{
   const sec=document.createElement('section');sec.className='family';sec.id='fam-'+f.key;
-  sec.innerHTML=`<div class="fhead"><h2>${f.name.replace(' Sprite','')}</h2><span class="rar" style="--r:${cssVar(f.rarity)}">${f.rarity==='legend'?'one of a kind':f.rarity}</span><p>${f.power}</p></div>`;
+  sec.innerHTML=`<div class="fhead"><h2>${f.name.replace(' Sprite','')}</h2><span class="rar" style="--r:${cssVar(f.rarity)}">${f.key==='empcards'?'emperor':f.rarity==='legend'?'one of a kind':f.rarity}</span><p>${f.power}</p></div>`;
   const g=document.createElement('div');g.className='grid'+(f.key==='emperor'?' three':'');
   SPRITES.forEach((s,i)=>{if(s.family===f.key)g.appendChild(cardEl(s,i))});
   sec.appendChild(g);fam.appendChild(sec);
@@ -246,10 +253,10 @@ const dlg=$('viewer');let cur=0;
 const slug=t=>t.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function openView(i){cur=(i+SPRITES.length)%SPRITES.length;const s=SPRITES[cur];
   $('vImg').src=s.img;$('vImg').alt=s.name+', drawn by Julian';
-  $('vNum').textContent=s.num?'Card #'+s.num:'Loose page';
+  $('vNum').textContent=s.num?'Card #'+s.num:s.card?'Emperor card #'+s.card:'Loose page';
   $('vName').textContent=s.name;
   const col=s.variant==='special'?'legend':s.variant;
-  $('vTags').innerHTML=`<span class="tag" style="--c:${cssVar(s.rarity)}">${s.rarity==='legend'?'one of a kind':s.rarity}</span>`+(s.variant!=='special'?`<span class="tag" style="--c:${cssVar(col)}">${VARIANTS[s.variant].label}</span>`:'');
+  $('vTags').innerHTML=`<span class="tag" style="--c:${cssVar(s.rarity)}">${s.family==='empcards'?'emperor':s.rarity==='legend'?'one of a kind':s.rarity}</span>`+(s.variant!=='special'?`<span class="tag" style="--c:${cssVar(col)}">${VARIANTS[s.variant].label}</span>`:'');
   $('vPower').textContent=s.power;
   $('vExtraWrap').hidden=!s.extra;
   $('vExtraH').textContent=s.variant==='special'?'Note':VARIANTS[s.variant]?.label+' bonus';
