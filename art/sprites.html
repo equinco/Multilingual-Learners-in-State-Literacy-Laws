@@ -240,9 +240,9 @@ function cardEl(s,idx){
    <div class="cap"><div class="nm">${s.name}</div><div class="meta"><span>${s.num?'#'+s.num:s.card?'#'+s.card:'—'}</span><span>${s.odds?'odds '+s.odds:''}</span></div></div>`;
   c.onclick=()=>openView(idx);return c;
 }
-FAMILIES.concat([{key:'emperor',name:'The Emperors',rarity:'legend',power:'A loose page of three one-of-a-kind sprites, drawn without card frames.'},{key:'empcards',name:'Emperor Cards',rarity:'legend',power:'Four emperor cards drawn on one strip, each marked “SMS” in the corner. With odds from 0.075 to 0.5, they are the rarest cards in his set.'}]).forEach(f=>{
+FAMILIES.concat([{key:'emperor',name:'The Emperors',rarity:'legend',power:'A loose page of three one-of-a-kind sprites, drawn without card frames.'},{key:'empcards',name:'Sprite Deck #2',rarity:'legend',power:'Four emperor cards drawn on one strip, each marked “SMS” in the corner. With odds from 0.075 to 0.5, they are the rarest cards in his set.'}]).forEach(f=>{
   const sec=document.createElement('section');sec.className='family';sec.id='fam-'+f.key;
-  sec.innerHTML=`<div class="fhead"><h2>${f.name.replace(' Sprite','')}</h2><span class="rar" style="--r:${cssVar(f.rarity)}">${f.key==='empcards'?'emperor':f.rarity==='legend'?'one of a kind':f.rarity}</span><p>${f.power}</p></div>`;
+  sec.innerHTML=`<div class="fhead"><h2>${f.name.replace(' Sprite','')}</h2><span class="rar" style="--r:${cssVar(f.rarity)}">${f.key==='empcards'?'emperor':f.key==='emperor'?'work in progress':f.rarity}</span><p>${f.power}</p></div>`;
   const g=document.createElement('div');g.className='grid'+(f.key==='emperor'?' three':'');
   SPRITES.forEach((s,i)=>{if(s.family===f.key)g.appendChild(cardEl(s,i))});
   sec.appendChild(g);fam.appendChild(sec);
@@ -253,10 +253,10 @@ const dlg=$('viewer');let cur=0;
 const slug=t=>t.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function openView(i){cur=(i+SPRITES.length)%SPRITES.length;const s=SPRITES[cur];
   $('vImg').src=s.img;$('vImg').alt=s.name+', drawn by Julian';
-  $('vNum').textContent=s.num?'Card #'+s.num:s.card?'Emperor card #'+s.card:'Loose page';
+  $('vNum').textContent=s.num?'Card #'+s.num:s.card?'Sprite Deck #2, card #'+s.card:'Loose page';
   $('vName').textContent=s.name;
   const col=s.variant==='special'?'legend':s.variant;
-  $('vTags').innerHTML=`<span class="tag" style="--c:${cssVar(s.rarity)}">${s.family==='empcards'?'emperor':s.rarity==='legend'?'one of a kind':s.rarity}</span>`+(s.variant!=='special'?`<span class="tag" style="--c:${cssVar(col)}">${VARIANTS[s.variant].label}</span>`:'');
+  $('vTags').innerHTML=`<span class="tag" style="--c:${cssVar(s.rarity)}">${s.family==='empcards'?'emperor':s.family==='emperor'?'work in progress':s.rarity}</span>`+(s.variant!=='special'?`<span class="tag" style="--c:${cssVar(col)}">${VARIANTS[s.variant].label}</span>`:'');
   $('vPower').textContent=s.power;
   $('vExtraWrap').hidden=!s.extra;
   $('vExtraH').textContent=s.variant==='special'?'Note':VARIANTS[s.variant]?.label+' bonus';
